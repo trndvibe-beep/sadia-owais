@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Surprise</title>
+    <style>body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.birthday-text {
+    font-size: 28px;
+    color: #ff006e;
+    animation: glow 1s infinite alternate;
+}
+
+.cake {
+    font-size: 80px;
+    margin-top: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+/* Glow Animation */
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d6d; }
+    to { text-shadow: 0 0 25px #ff006e; }
+}
+
+/* Cake Bounce */
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}</style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="message">Tumhare liye ek surprise hai! 🎁</h1>
+        <button id="btn">Click here!</button>
+
+        <div id="surprise" class="hidden">
+            <h2 class="birthday-text">
+                🎉 HAPPY BIRTHDAY MOUT PAKORI 😘❤️ 🎉
+            </h2>
+            <div class="cake">🎂</div>
+        </div>
+    </div>
+
+    <script >const btn = document.getElementById('btn');
+const message = document.getElementById('message');
+const surprise = document.getElementById('surprise');
+
+btn.addEventListener('click', () => {
+    message.style.display = "none";
+    btn.style.display = "none";
+    surprise.classList.remove("hidden");
+});</script>
+</body>
+</html>
